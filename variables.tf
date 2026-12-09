@@ -7,6 +7,10 @@ Required:
 Optional:
     - region
     - revision_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +18,11 @@ EOT
     workspace_id    = string
     region          = optional(string)
     revision_id     = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
